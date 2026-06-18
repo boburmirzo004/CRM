@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -w \"\\\\nHTTP_STATUS:%{http_code}\\\\n\" -X POST http://localhost:8000/api/v1/auth/login/ -H \"Content-Type: application/json\" -d '{\"email\":\"boburmirzowork@gmail.com\",\"password\":\"admin123\"}')",
+      "Bash(npx tsc:*)",
+      "Bash(python -c \"from apps.superadmin.api.views import *; print\\('All views imported successfully'\\)\")"
+    ]
+  }
+}

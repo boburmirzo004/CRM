@@ -1,0 +1,90 @@
+# SaaS CRM Multi-Tenant Architecture: SuperAdmin vs. Tenant Admin Segregation
+
+This guide provides the industry-standard architecture blueprint for commercializing your CRM. It explains how to structure administrative access when selling the platform to multiple independent partners (tenants).
+
+---
+
+## 🏛️ 1. Concept: SuperAdmin vs. Tenant Admin
+
+When selling a SaaS platform, you have two distinct levels of administrative authority:
+
+```mermaid
+graph TD
+    A[Global Cloud Platform] --> B[SuperAdmin: You]
+    A --> C[Tenant Admin: Partner 1 - Clinic]
+    A --> D[Tenant Admin: Partner 2 - School]
+    
+    B -->|Controls| E[Global Billing, Tenant Creation, Global Logs, Database Backups]
+    C -->|Controls| F[Their Own Staff, Their Own Clients/Patients, Local Branding]
+    D -->|Controls| G[Their Own Teachers, Their Own Students, Class Calendars]
+```
+
+### 🔴 level 1: SuperAdmin (Central Command)
+*   **Who it is for:** **You** (the platform owner).
+*   **Purpose:** To manage the entire SaaS ecosystem globally.
+*   **Key Controls:** Adding new partners, managing subscription billing plans, rotating system JWT security keys, running global database migrations, and checking global infrastructure logs.
+*   **Access:** **Strictly Private.** Partners must **never** log in here under any permission.
+
+### 🔵 Level 2: Tenant Admin (Partner Command)
+*   **Who it is for:** **Your Partners** (the clinics, schools, or businesses you sell the CRM to).
+*   **Purpose:** To manage their own independent organization.
+*   **Key Controls:** Adding their own employees (doctors, teachers), managing their own clients (patients, students), configuring their local working hours, and customizing their primary theme colors/branding.
+*   **Access:** Isolated to their specific `tenant_id`.
+
+---
+
+## ⚙️ 2. The Two Best Implementation Methods
+
+You do **not** need to build a separate codebase for every partner. Instead, use one of the following SaaS models:
+
+### 🌟 Model A: Single Portal with Subdomain Isolation (Recommended)
+You deploy the **User Frontend** and the **Tenant Admin** codebases once. When a partner signs up, they get a unique subdomain:
+*   `superadmin.mycrm.uz` -> Leads to your global **SuperAdmin Panel**.
+*   `alhayat.mycrm.uz/admin` -> Leads to Partner 1's isolated **Tenant Admin Panel**.
+*   `tashkentschool.mycrm.uz/admin` -> Leads to Partner 2's isolated **Tenant Admin Panel**.
+
+```javascript
+// Example: Detecting tenant context dynamically in React
+const getTenantFromSubdomain = () => {
+  const hostname = window.location.hostname; // e.g. "alhayat.mycrm.uz"
+  const parts = hostname.split('.');
+  if (parts.length > 2) {
+    return parts[0]; // Returns "alhayat"
+  }
+  return null; // Core system
+};
+```
+> [!TIP]
+> **Why this is awesome:** You only maintain **one** frontend codebase. When you fix a bug or add a new feature, it is instantly deployed to all partners.
+
+---
+
+### 🔒 Model B: Single Portal with Role-Based Access (RBAC) & Tenant Filtering
+All partners log in through the same main page (e.g. `app.mycrm.uz`), but the system filters everything based on their secure **JWT Token**:
+
+```json
+{
+  "user_id": "usr_90812",
+  "tenant_id": "tnt_alhayat",
+  "role": "tenant_admin"
+}
+```
+
+*   **Database Query Isolation:** Every database table has a `tenant_id` column. When a partner queries their patients or students, the Django backend automatically appends the filter:
+    ```sql
+    SELECT * FROM appointments WHERE tenant_id = 'tnt_alhayat';
+    ```
+*   **UI Dynamic Filtering:** In React, if `user.role === 'tenant_admin'`, hide global actions (like "Rotate JWT Keys" or "Global Database Backups") and display only partner controls.
+
+---
+
+## 🛠️ 3. Actionable Recommendation for Your CRM
+
+Since you are using a Django backend (`crm-backend`) and Vite frontends (`crm-frontend`, `crm-admin`):
+
+1.  **Keep the `crm-admin` exclusive to yourself (SuperAdmin):**
+    Use it to register new partners, monitor their database sizes, review regional server performance, and check payments.
+2.  **Add a Tenant Admin Dashboard inside the `crm-frontend`:**
+    Design a route `/admin` (e.g., `partner1.mycrm.uz/admin`) that uses the same frontend but unlocks administrative controls (e.g., Employee Management, Client Management, Custom Branding) *only* if the logged-in user has the `role: 'tenant_admin'`.
+3.  **Deploy using Subdomains:**
+    Configure Cloudflare or your nginx proxy to route all subdomains (`*.mycrm.uz`) to the same frontend server. The frontend will dynamically read the subdomain, request data for that specific tenant from the backend, and present their isolated custom CRM.

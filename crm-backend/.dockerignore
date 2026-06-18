@@ -1,0 +1,62 @@
+# ==============================================================
+# Docker Build Context dan chiqarib tashlash
+# Bu fayllar Docker image ga KIRMAYDI
+# ==============================================================
+
+# Git
+.git
+.gitignore
+.github
+
+# Python cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environment
+.venv
+venv
+env
+
+# IDE sozlamalari
+.idea
+.vscode
+*.swp
+*.swo
+*.DS_Store
+
+# Test va documentation
+*.md
+*.txt
+docs/
+tests/
+
+# Environment fayllar (muhim! Secret'lar image'ga kirmasligi kerak)
+.env
+.env.*
+!.env.example
+
+# Lokal ma'lumotlar
+media/
+staticfiles/
+
+# Node (frontend bo'lsa)
+node_modules/
+dist/
+build/
+
+# Log fayllar
+*.log
+logs/
+
+# Coverage va test natijalar
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Temporary
+tmp/
+temp/
+*.tmp

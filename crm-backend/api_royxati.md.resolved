@@ -1,0 +1,310 @@
+# CRM Backend — API Ro'yxati (v1)
+
+> **Base URL:** `http://localhost:8000/api/v1/`
+> **Oxirgi yangilanish:** 2026-05-27
+> **Holat:** ✅ Mavjud (ishlaydi) | 🔴 Yo'q (umuman yo'q)
+
+---
+
+## 🔐 AUTH — `/api/v1/auth/`
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 1 | POST | `auth/login/` | Parol bilan kirish | ✅ |
+| 2 | POST | `auth/signup/` | Ro'yxatdan o'tish | ✅ |
+| 3 | POST | `auth/send-code/` | OTP kod yuborish | ✅ |
+| 4 | POST | `auth/verify-code/` | OTP kodni tasdiqlash | ✅ |
+| 5 | POST | `auth/logout/` | Chiqish | ✅ |
+| 6 | POST | `auth/logout-all/` | Barcha qurilmalardan chiqish | ✅ |
+| 7 | POST | `auth/refresh/` | Token yangilash | ✅ |
+
+### 👤 Mening profilim
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 8 | GET/PUT | `auth/me/` | O'z profilim | ✅ |
+| 9 | GET | `auth/me/permissions/` | Mening ruxsatlarim | ✅ |
+
+### 🛡️ Admin — Permissions
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 10 | GET | `auth/admin/permissions/` | Barcha ruxsatlar | ✅ |
+| 11 | GET | `auth/admin/permissions/tree/` | Daraxt ko'rinishida | ✅ |
+
+### 🎭 Admin — Roles
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 12 | GET | `auth/admin/roles/` | Rollar ro'yxati | ✅ |
+| 13 | POST | `auth/admin/roles/create/` | Rol yaratish | ✅ |
+| 14 | GET | `auth/admin/roles/<id>/` | Rol detali | ✅ |
+| 15 | PUT | `auth/admin/roles/<id>/update/` | Rolni tahrirlash | ✅ |
+| 16 | DELETE | `auth/admin/roles/<id>/delete/` | Rolni o'chirish | ✅ |
+| 17 | GET/POST | `auth/admin/roles/<id>/permissions/` | Rol ruxsatlari | ✅ |
+| 18 | GET | `auth/admin/roles/<id>/users/` | Rol foydalanuvchilari | ✅ |
+
+### 👥 Admin — Users
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 19 | GET | `auth/admin/users/` | Foydalanuvchilar ro'yxati | ✅ |
+| 20 | POST | `auth/admin/users/create/` | Foydalanuvchi yaratish | ✅ |
+| 21 | GET | `auth/admin/users/<id>/` | Foydalanuvchi detali | ✅ |
+| 22 | PUT | `auth/admin/users/<id>/update/` | Tahrirlash | ✅ |
+| 23 | DELETE | `auth/admin/users/<id>/delete/` | O'chirish | ✅ |
+| 24 | GET/POST | `auth/admin/users/<id>/roles/` | Foydalanuvchi rollari | ✅ |
+| 25 | GET/POST | `auth/admin/users/<id>/permissions/` | Foydalanuvchi ruxsatlari | ✅ |
+| 26 | GET | `auth/admin/users/<id>/devices/` | Foydalanuvchi qurilmalari | ✅ |
+| 27 | POST | `auth/admin/users/<id>/activate/` | Aktivlashtirish | ✅ |
+| 28 | POST | `auth/admin/users/<id>/deactivate/` | O'chirish (deaktiv) | ✅ |
+
+---
+
+## 💬 CHAT — `/api/v1/chat/`
+> **WebSocket:** `ws://localhost:8000/ws/chat/<room_id>/`
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 29 | GET | `chat/rooms/` | Xonalar ro'yxati | ✅ |
+| 30 | POST | `chat/rooms/create/` | Xona yaratish | ✅ |
+| 31 | GET | `chat/rooms/<id>/` | Xona detali | ✅ |
+| 32 | DELETE | `chat/rooms/<id>/delete/` | Xonani o'chirish | ✅ |
+| 33 | POST | `chat/rooms/<id>/add-participant/` | Ishtirokchi qo'shish | ✅ |
+| 34 | POST | `chat/rooms/<id>/remove-participant/` | Ishtirokchini chiqarish | ✅ |
+| 35 | GET | `chat/rooms/<id>/messages/` | Xabarlar tarixi | ✅ |
+
+---
+
+## 🏥 CLINIC — SHIFOKORLAR `/api/v1/clinic/doctors/`
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 36 | GET | `clinic/doctors/` | Shifokorlar ro'yxati | ✅ |
+| 37 | POST | `clinic/doctors/create/` | Shifokor qo'shish | ✅ |
+| 38 | GET | `clinic/doctors/<id>/` | Shifokor detali | ✅ |
+| 39 | PUT | `clinic/doctors/<id>/update/` | Tahrirlash | ✅ |
+| 40 | DELETE | `clinic/doctors/<id>/delete/` | O'chirish | ✅ |
+| 41 | GET | `clinic/doctors/<id>/slots/` | Bo'sh vaqtlar | ✅ |
+| 42 | GET/POST | `clinic/doctors/<id>/schedule/` | Ish jadvali | ✅ |
+| 43 | GET/POST | `clinic/doctors/<id>/ratings/` | Reytinglar | ✅ |
+
+### 🧑‍⚕️ BEMORLAR `/api/v1/clinic/patients/`
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 44 | GET | `clinic/patients/` | Bemorlar ro'yxati | ✅ |
+| 45 | POST | `clinic/patients/create/` | Bemor qo'shish | ✅ |
+| 46 | GET | `clinic/patients/<id>/` | Bemor detali | ✅ |
+| 47 | PUT | `clinic/patients/<id>/update/` | Tahrirlash | ✅ |
+| 48 | DELETE | `clinic/patients/<id>/delete/` | O'chirish | ✅ |
+| 49 | GET/POST | `clinic/patients/<id>/history/` | Tibbiy tarix | ✅ |
+| 50 | GET/POST | `clinic/patients/<id>/allergies/` | Allergiyalar | ✅ |
+| 51 | GET | `clinic/patients/<id>/appointments/` | Bemor navbatlari | ✅ |
+
+### 📅 NAVBATLAR `/api/v1/clinic/appointments/`
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 52 | GET | `clinic/appointments/` | Navbatlar ro'yxati | ✅ |
+| 53 | GET | `clinic/appointments/today/` | Bugungi navbatlar | ✅ |
+| 54 | POST | `clinic/appointments/create/` | Navbat olish | ✅ |
+| 55 | GET | `clinic/appointments/<id>/` | Navbat detali | ✅ |
+| 56 | PUT | `clinic/appointments/<id>/update/` | Tahrirlash | ✅ |
+| 57 | POST | `clinic/appointments/<id>/cancel/` | Bekor qilish | ✅ |
+| 58 | POST | `clinic/appointments/<id>/done/` | Tugatildi | ✅ |
+| 59 | POST | `clinic/appointments/<id>/confirm/` | Tasdiqlash | ✅ |
+
+### 💊 RETSEPTLAR `/api/v1/clinic/prescriptions/`
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 60 | GET | `clinic/prescriptions/` | Retseptlar ro'yxati | ✅ |
+| 61 | POST | `clinic/prescriptions/create/` | Retsept yozish | ✅ |
+| 62 | GET | `clinic/prescriptions/<id>/` | Retsept detali | ✅ |
+| 63 | GET | `clinic/prescriptions/patient/<id>/` | Bemor retseptlari | ✅ |
+
+### 🏪 DORIXONA `/api/v1/clinic/pharmacies/`
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 64 | GET | `clinic/pharmacies/medicines/` | Dorilar ro'yxati | ✅ |
+| 65 | POST | `clinic/pharmacies/medicines/create/` | Dori qo'shish | ✅ |
+| 66 | GET | `clinic/pharmacies/medicines/low-stock/` | Kam qolgan dorilar | ✅ |
+| 67 | GET | `clinic/pharmacies/medicines/expired/` | Muddati o'tgan dorilar | ✅ |
+| 68 | GET | `clinic/pharmacies/medicines/<id>/` | Dori detali | ✅ |
+| 69 | PUT | `clinic/pharmacies/medicines/<id>/update/` | Tahrirlash | ✅ |
+| 70 | PUT | `clinic/pharmacies/medicines/<id>/stock/` | Ombor yangilash | ✅ |
+
+---
+
+## 🎓 EDUCATION — O'QITUVCHILAR `/api/v1/education/teachers/`
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 71 | GET | `education/teachers/` | O'qituvchilar ro'yxati | ✅ |
+| 72 | POST | `education/teachers/create/` | O'qituvchi qo'shish | ✅ |
+| 73 | GET | `education/teachers/subjects/` | Fanlar ro'yxati | ✅ |
+| 74 | POST | `education/teachers/subjects/create/` | Fan qo'shish | ✅ |
+| 75 | GET | `education/teachers/<id>/` | O'qituvchi detali | ✅ |
+| 76 | PUT | `education/teachers/<id>/update/` | Tahrirlash | ✅ |
+| 77 | DELETE | `education/teachers/<id>/delete/` | O'chirish | ✅ |
+
+### 🎒 TALABALAR `/api/v1/education/students/`
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 78 | GET | `education/students/` | Talabalar ro'yxati | ✅ |
+| 79 | POST | `education/students/create/` | Talaba qo'shish | ✅ |
+| 80 | GET | `education/students/<id>/` | Talaba detali | ✅ |
+| 81 | PUT | `education/students/<id>/update/` | Tahrirlash | ✅ |
+| 82 | DELETE | `education/students/<id>/delete/` | O'chirish | ✅ |
+| 83 | GET/POST | `education/students/<id>/parents/` | Ota-onalar | ✅ |
+| 84 | GET | `education/students/<id>/groups/` | Talaba guruhlari | ✅ |
+
+### 👫 GURUHLAR `/api/v1/education/groups/`
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 85 | GET | `education/groups/` | Guruhlar ro'yxati | ✅ |
+| 86 | POST | `education/groups/create/` | Guruh yaratish | ✅ |
+| 87 | GET | `education/groups/<id>/` | Guruh detali | ✅ |
+| 88 | PUT | `education/groups/<id>/update/` | Tahrirlash | ✅ |
+| 89 | DELETE | `education/groups/<id>/delete/` | O'chirish | ✅ |
+| 90 | POST | `education/groups/<id>/add-student/` | Talaba qo'shish | ✅ |
+| 91 | POST | `education/groups/<id>/remove-student/` | Talabani chiqarish | ✅ |
+| 92 | GET | `education/groups/<id>/students/` | Guruh talabalari | ✅ |
+
+### 📆 DARS JADVALI `/api/v1/education/schedules/`
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 93 | GET | `education/schedules/groups/<id>/` | Guruh jadvali | ✅ |
+| 94 | GET | `education/schedules/lessons/` | Darslar ro'yxati | ✅ |
+| 95 | POST | `education/schedules/lessons/create/` | Dars qo'shish | ✅ |
+| 96 | GET | `education/schedules/lessons/today/` | Bugungi darslar | ✅ |
+| 97 | GET | `education/schedules/lessons/<id>/` | Dars detali | ✅ |
+| 98 | PUT | `education/schedules/lessons/<id>/update/` | Tahrirlash | ✅ |
+
+### 📊 DAVOMAD `/api/v1/education/attendance/`
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 99 | GET/POST | `education/attendance/lesson/<id>/` | Dars davomadi | ✅ |
+| 100 | GET | `education/attendance/student/<id>/` | Talaba davomadi | ✅ |
+| 101 | GET | `education/attendance/stats/group/<id>/` | Guruh statistikasi | ✅ |
+
+### 📝 BAHOLAR `/api/v1/education/notes/`
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 102 | GET/POST | `education/notes/lesson/<id>/` | Dars baholari | ✅ |
+| 103 | GET | `education/notes/student/<id>/` | Talaba baholari | ✅ |
+| 104 | GET | `education/notes/stats/student/<id>/` | Talaba statistikasi | ✅ |
+
+### 💰 TA'LIM TO'LOVLARI `/api/v1/education/payments/`
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 105 | GET | `education/payments/` | Barcha to'lovlar (filter bilan) | ✅ |
+| 106 | POST | `education/payments/create/` | To'lov yaratish | ✅ |
+| 107 | POST | `education/payments/bulk-create/` | Guruh uchun ommaviy to'lov | ✅ |
+| 108 | GET | `education/payments/stats/` | Umumiy statistika | ✅ |
+| 109 | GET | `education/payments/overdue/` | Muddati o'tgan to'lovlar | ✅ |
+| 110 | GET | `education/payments/student/<id>/` | Talaba to'lovlari | ✅ |
+| 111 | GET | `education/payments/student/<id>/summary/` | Talaba to'lov xulosasi | ✅ |
+| 112 | GET | `education/payments/group/<id>/` | Guruh to'lovlari | ✅ |
+| 113 | GET | `education/payments/group/<id>/summary/` | Guruh oylik xulosasi | ✅ |
+| 114 | GET | `education/payments/<id>/` | To'lov detali | ✅ |
+| 115 | PUT | `education/payments/<id>/update/` | Tahrirlash | ✅ |
+| 116 | DELETE | `education/payments/<id>/delete/` | O'chirish | ✅ |
+| 117 | PATCH | `education/payments/<id>/status/` | Holat yangilash (+ SMS) | ✅ |
+
+---
+
+## 💳 TO'LOVLAR (UNIVERSAL) `/api/v1/payments/`
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 118 | GET | `payments/` | To'lovlar ro'yxati | ✅ |
+| 119 | POST | `payments/create/` | To'lov yaratish | ✅ |
+| 120 | GET | `payments/stats/` | Statistika | ✅ |
+| 121 | GET | `payments/overdue/` | Muddati o'tgan | ✅ |
+| 122 | POST | `payments/payme/callback/` | Payme webhook | ✅ |
+| 123 | POST | `payments/click/callback/` | Click webhook | ✅ |
+| 124 | GET | `payments/<type>/<id>/` | To'lov detali | ✅ |
+| 125 | PATCH | `payments/<type>/<id>/status/` | Holat yangilash | ✅ |
+
+---
+
+## 🔔 BILDIRISHNOMALAR `/api/v1/notifications/`
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 126 | GET | `notifications/` | Bildirishnomalar | ✅ |
+| 127 | POST | `notifications/<uuid>/read/` | O'qildi belgilash | ✅ |
+| 128 | POST | `notifications/mark-all-read/` | Barchasini o'qildi | ✅ |
+| 129 | GET | `notifications/unread-count/` | O'qilmagan soni | ✅ |
+| 130 | DELETE | `notifications/<uuid>/delete/` | O'chirish | ✅ |
+
+---
+
+## 📈 HISOBOTLAR `/api/v1/reports/`
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 131 | GET | `reports/clinic/dashboard/` | Klinika dashboard | ✅ |
+| 132 | GET | `reports/clinic/revenue/` | Daromad hisoboti | ✅ |
+| 133 | GET | `reports/clinic/doctors-stats/` | Shifokor statistikasi | ✅ |
+| 134 | GET | `reports/clinic/patients-stats/` | Bemor statistikasi | ✅ |
+| 135 | GET | `reports/education/dashboard/` | Ta'lim dashboard | ✅ |
+| 136 | GET | `reports/education/attendance-stats/` | Davomad statistikasi | ✅ |
+| 137 | GET | `reports/education/payment-stats/` | To'lov statistikasi | ✅ |
+
+---
+
+## 🏢 ORGANIZATSIYALAR `/api/v1/organizations/`
+> ⚠️ Faqat SuperAdmin uchun
+
+| # | Method | Endpoint | Nomi | Holat |
+|---|--------|----------|------|-------|
+| 138 | GET | `organizations/` | Tashkilotlar ro'yxati | ✅ |
+| 139 | POST | `organizations/create/` | Tashkilot yaratish | ✅ |
+| 140 | GET | `organizations/<id>/` | Tashkilot detali | ✅ |
+| 141 | PATCH | `organizations/<id>/update/` | Tahrirlash | ✅ |
+| 142 | POST | `organizations/<id>/activate/` | Aktivlashtirish | ✅ |
+| 143 | POST | `organizations/<id>/deactivate/` | O'chirish | ✅ |
+
+---
+
+## 📊 Umumiy Statistika
+
+| Kategoriya | Soni |
+|---|---|
+| ✅ Jami endpoint'lar | **143 ta** |
+| 🔴 Bo'sh / yozilmagan | **0 ta** |
+| 📦 Jami modul | **18 ta** |
+| 🌐 WebSocket | **1 ta** (chat) |
+| 🔧 `django check` natijasi | **0 xato** |
+
+---
+
+## 🗂️ Modul bo'yicha jadval
+
+| Modul | Endpoint soni |
+|-------|:---:|
+| 🔐 Auth | 28 |
+| 💬 Chat | 7 |
+| 🏥 Clinic: Shifokorlar | 8 |
+| 🧑‍⚕️ Clinic: Bemorlar | 8 |
+| 📅 Clinic: Navbatlar | 8 |
+| 💊 Clinic: Retseptlar | 4 |
+| 🏪 Clinic: Dorixona | 7 |
+| 🎓 Education: O'qituvchilar | 7 |
+| 🎒 Education: Talabalar | 7 |
+| 👫 Education: Guruhlar | 8 |
+| 📆 Education: Jadval | 6 |
+| 📊 Education: Davomad | 3 |
+| 📝 Education: Baholar | 3 |
+| 💰 Education: To'lovlar | 13 |
+| 💳 To'lovlar (universal) | 8 |
+| 🔔 Bildirishnomalar | 5 |
+| 📈 Hisobotlar | 7 |
+| 🏢 Organizatsiyalar | 6 |
+| **JAMI** | **143** |

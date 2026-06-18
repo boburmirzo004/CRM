@@ -1,0 +1,74 @@
+# CRM Platformasi Arxitekturasi va Ishlash Mexanizmi
+
+Quyidagi chizma loyihangizni to'liq ishga tushirganingizda (Production holatida) sizning ko'zingizga ko'rinmaydigan, orqa fonda ishlayotgan barcha mexanizmlar (Cache, Celery, WebSocket, Ma'lumotlar bazasi) qanday qilib bir butun tizim sifatida ishlashini ko'rsatadi.
+
+```mermaid
+flowchart TD
+    %% Nodes
+    Client[React va Mobile] 
+    Nginx[Nginx Server]
+    
+    subgraph Django [Asosiy Dastur - Django]
+        WSGI[WSGI - REST API]
+        ASGI[ASGI - WebSockets]
+    end
+
+    subgraph Async [Asinxron Ishlar]
+        Redis[Redis Kesh va Broker]
+        Worker[Celery Worker]
+        Beat[Celery Beat]
+    end
+
+    PG[(PostgreSQL Baza)]
+    
+    subgraph External [Tashqi Xizmatlar]
+        Payme[Payme va Click]
+        SMS[Eskiz.uz SMS]
+    end
+
+    %% Tizim oqimi (Flows) - QO'SHTIRNOQSIZ YOZUVLAR (Eski versiyalar uchun)
+    Client -->|HTTP va Jonli WS| Nginx
+    
+    Nginx -->|API So'rovlar| WSGI
+    Nginx -->|Chat Ulanish| ASGI
+
+    WSGI --- Redis
+    WSGI -->|Vazifa berish| Redis
+    ASGI --- Redis
+
+    Beat -->|Budilnik| Redis
+    Redis -->|Vazifa olish| Worker
+
+    WSGI -->|Baza bilan ishlash| PG
+    ASGI -->|Xabar yozish| PG
+    Worker -->|Natija yozish| PG
+
+    WSGI -.-> Payme
+    Worker -.-> SMS
+
+    %% Styling 
+    classDef default fill:#2563eb,stroke:#1e40af,color:#fff,rx:5px,ry:5px;
+    classDef web fill:#059669,stroke:#047857,color:#fff,rx:5px,ry:5px;
+    classDef worker fill:#dc2626,stroke:#b91c1c,color:#fff,rx:5px,ry:5px;
+    classDef db fill:#d97706,stroke:#b45309,color:#fff,rx:5px,ry:5px;
+    classDef ext fill:#475569,stroke:#334155,color:#fff,rx:5px,ry:5px;
+
+    class Nginx web;
+    class Redis,Worker,Beat worker;
+    class PG db;
+    class Payme,SMS ext;
+```
+
+---
+
+### Ranglar va Qatlamlar bo'yicha tushuntirish:
+
+1. **Ko'k rang (Foydalanuvchilar):** Tizimdan foydalanuvchi mijozlar, o'quvchilar, va adminlar.
+2. **Yashil rang (Darvoza):** Nginx kelayotgan so'rov turini ajratib yuboradi.
+3. **Siyohrang (Asosiy Mantiq):** Siz yozgan barcha kodlar (Django).
+4. **Qizil rang (Tezkor asab tizimi):** Cache va Celery vazifalari shu yerda aylanadi.
+5. **Sariq rang (Baza):** Asosiy omborxona (PostgreSQL).
+
+
+https://mermaid.live/edit#pako:eNqNVG1v2joU_iuWq2mtFBAvSYBMqkRLb8fu1lLC1t2GfTCJQzyC3dlOB5T-93scQxXY1VX9wYnPy-NzzvMkzzgWCcUBTnPxO86I1GgymHIE6907dAM-ZU-XOaNcR2NKYo2eCPoiZiynP5D13swZX0XljkIqn6j8YR12V8VsLsljhgY_CZ8LFPWVUGyNBkTpQqLazr7LMes-vB5GZgPn-CqcoP5oWHH3jbtv3fd0Fop4QbXaBVCeTPnRxX215rG5FyqUgqOhynIiK4hjmjAVlTv6m6rM9HghxYJWg-6FBEN0SXMq17tTxX1Bid47zfuf9Yyuo9ORUHouaXj3GV2QDTn770ldrTSVnOQomhCV_WLoO9ssiT4sekTWSxqVu6kXOIoXFXf4JYyu1IJt6sXGHP6sBziesA1bIvGLLRk6_QtUoM5gqHe378OPk-H45vYuHD6gf24fvn773B-jU4OHgF-gj0AxqIizgp9VNYJqtfPtx8lkZEr6JHjOgM2tlUi1VasWEwzcolC8l-IJELcl98chlxnR6GtOOFPZtqR_34IVSa1mGTywnW-_kQ1LCZpRWeZVQvpHadZqWCsTL4qE5ZwtDnKsOiq4Ii9hrRCOCgIMYBfBV0I4YkZuJnR0fXD9-fY7mcEU12LDqm6LWAbcEM1-koOI6j312rmVwWGiMQPjFZ5Dvc4Zn--GH0M5akBTlNCUFLlGKcvz4KTl-W06c5Q2yg9OmtRtkNSJRS5kcJKmqSNXgfe4cuTaPD4cYf2msx1Ow-v5fu8Vp-F2ul7n7Ti2CQuVxC2_5b9CzXrNuBm_GSrZV5T0Op1GBcb12o3em2Hoaj8ht-N5lc7abbfpef-HU0Ha6RnGVMW3snIsc06pQDuAg6DRNfRyaDGsO0Cyqe4DdvBcsgQHWhbUwUsql8Qc8bPJmWKdUdAIDuA1IXIxxVP-AjmPhD8IsdynSVHMMxykJFdwKh4ToumAEfglLV-tEv4fVF6KgmsctLpeCYKDZ7zCQbPl11uwOk0YjNfzYOJ4jYNuu95qt3236bYbXgu08eLgTXlto-67vu-5frfX7bk9yHz5F1nGDK4
+

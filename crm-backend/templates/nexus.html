@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS CRM — Kelajak bugun boshlanadi</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=DM+Mono:wght@300;400&display=swap');
+
+        :root {
+            --ink: #08080a;
+            --paper: #f2efe9;
+            --gold: #c9a84c;
+            --gold-dim: rgba(201, 168, 76, 0.15);
+            --teal: #1a9b8a;
+            --mist: rgba(242, 239, 233, 0.07);
+            --border: rgba(242, 239, 233, 0.12);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--ink);
+            color: var(--paper);
+            font-family: 'DM Mono', monospace;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* CURSOR */
+        .cur {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+        }
+
+        .cur-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s;
+        }
+
+        .cur-ring {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(201, 168, 76, 0.5);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        /* LOADER */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--ink);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        #loader.gone {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-word {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(56px, 12vw, 140px);
+            letter-spacing: 0.25em;
+            color: var(--paper);
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .loader-word span {
+            color: var(--gold);
+        }
+
+        .loader-line {
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: lineGrow 1.8s ease 0.4s forwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes lineGrow {
+            to {
+                width: 280px;
+            }
+        }
+
+        .loader-sub {
+            font-size: 11px;
+            letter-spacing: 0.4em;
+            color: rgba(242, 239, 233, 0.4);
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeUp 0.6s ease 0.6s forwards;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 24px 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.4s, background 0.4s, padding 0.4s;
+        }
+
+        nav.scrolled {
+            border-color: var(--border);
+            background: rgba(8, 8, 10, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 16px 48px;
+        }
+
+        .nav-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 0.2em;
+            color: var(--paper);
+        }
+
+        .nav-logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 11px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: rgba(242, 239, 233, 0.5);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-cta {
+            padding: 10px 28px;
+            border: 1px solid var(--gold);
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: transparent;
+            cursor: none;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold);
+            color: var(--ink);
+        }
+
+        /* HERO */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 48px 80px;
+            text-align: center;
+        }
+
+        /* Animated grid background */
+        .grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(201, 168, 76, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201, 168, 76, 0.04) 1px, transparent 1px);
+            background-size: 80px 80px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            to {
+                background-position: 80px 80px;
+            }
+        }
+
+        /* Glow orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            animation: pulse 6s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: rgba(201, 168, 76, 0.06);
+            top: -200px;
+            left: -200px;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: rgba(26, 155, 138, 0.05);
+            bottom: -100px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes pulse {
+            to {
+                transform: scale(1.2) translate(20px, 20px);
+            }
+        }
+
+        .hero-eyebrow {
+            font-size: 11px;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 1.6s forwards;
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(64px, 11vw, 160px);
+            line-height: 0.9;
+            letter-spacing: 0.05em;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 1.8s forwards;
+        }
+
+        .hero-title .line-gold {
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero-title .line-italic {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 300;
+            font-size: clamp(40px, 7vw, 100px);
+            color: rgba(242, 239, 233, 0.6);
+            display: block;
+        }
+
+        .hero-desc {
+            max-width: 520px;
+            margin: 0 auto 56px;
+            font-size: 14px;
+            line-height: 1.9;
+            color: rgba(242, 239, 233, 0.5);
+            opacity: 0;
+            animation: fadeUp 0.7s ease 2s forwards;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 2.2s forwards;
+        }
+
+        .btn-primary {
+            padding: 16px 48px;
+            background: var(--gold);
+            color: var(--ink);
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            border: none;
+            cursor: none;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .btn-primary:hover::after {
+            transform: translateX(100%);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            padding: 16px 48px;
+            background: transparent;
+            color: var(--paper);
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            border: 1px solid var(--border);
+            cursor: none;
+            transition: border-color 0.3s, color 0.3s;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* STATS STRIP */
+        .stats-strip {
+            padding: 48px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--border);
+        }
+
+        .stat-item {
+            background: var(--ink);
+            padding: 40px 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .stat-item:hover {
+            background: var(--gold-dim);
+        }
+
+        .stat-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(48px, 6vw, 80px);
+            line-height: 1;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: rgba(242, 239, 233, 0.4);
+        }
+
+        /* SECTION BASE */
+        section {
+            padding: 120px 48px;
+        }
+
+        .section-tag {
+            font-size: 10px;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .section-tag::before {
+            content: '';
+            width: 32px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(36px, 5vw, 72px);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        /* PROBLEM */
+        #problem {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .problem-left {}
+
+        .problem-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin-top: 48px;
+        }
+
+        .problem-item {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: padding-left 0.3s;
+        }
+
+        .problem-item:hover {
+            padding-left: 8px;
+            border-color: rgba(201, 168, 76, 0.3);
+        }
+
+        .p-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+            color: rgba(201, 168, 76, 0.2);
+            line-height: 1;
+            min-width: 48px;
+        }
+
+        .p-text {}
+
+        .p-title {
+            font-size: 14px;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+        }
+
+        .p-desc {
+            font-size: 12px;
+            color: rgba(242, 239, 233, 0.4);
+            line-height: 1.7;
+        }
+
+        .problem-visual {
+            position: relative;
+            height: 480px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            background: var(--mist);
+        }
+
+        .problem-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 30%, rgba(201, 168, 76, 0.12) 0%, transparent 70%);
+        }
+
+        .visual-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 120px;
+            opacity: 0.06;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: -0.05em;
+            color: var(--paper);
+            line-height: 1;
+            text-align: center;
+        }
+
+        .visual-grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(201, 168, 76, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201, 168, 76, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: rgba(8, 8, 10, 0.9);
+            border: 1px solid var(--border);
+            padding: 16px 20px;
+            font-size: 11px;
+            color: rgba(242, 239, 233, 0.6);
+            backdrop-filter: blur(10px);
+        }
+
+        .floating-card.c1 {
+            top: 20%;
+            left: 10%;
+            animation: float1 4s ease-in-out infinite;
+        }
+
+        .floating-card.c2 {
+            bottom: 25%;
+            right: 10%;
+            animation: float1 5s ease-in-out infinite reverse;
+        }
+
+        .floating-card .card-val {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--gold);
+            display: block;
+        }
+
+        @keyframes float1 {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* SOLUTION / FEATURES */
+        #features {
+            background: var(--mist);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .features-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+        }
+
+        .feature-card {
+            background: var(--ink);
+            padding: 48px 40px;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.4s;
+        }
+
+        .feature-card:hover {
+            background: rgba(201, 168, 76, 0.04);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            font-size: 20px;
+        }
+
+        .feature-num {
+            position: absolute;
+            bottom: 24px;
+            right: 24px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 80px;
+            color: rgba(201, 168, 76, 0.04);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .feature-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .feature-desc {
+            font-size: 12px;
+            line-height: 1.9;
+            color: rgba(242, 239, 233, 0.45);
+        }
+
+        /* PARTNER TYPES */
+        #partners {}
+
+        .partner-types {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            margin-top: 64px;
+            background: var(--border);
+        }
+
+        .partner-type {
+            background: var(--ink);
+            padding: 64px 56px;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.4s;
+            cursor: none;
+        }
+
+        .partner-type:hover {
+            background: rgba(201, 168, 76, 0.03);
+        }
+
+        .partner-type::after {
+            content: '→';
+            position: absolute;
+            bottom: 40px;
+            right: 48px;
+            font-size: 24px;
+            color: var(--gold);
+            transform: translateX(-8px);
+            transition: transform 0.3s;
+            opacity: 0;
+        }
+
+        .partner-type:hover::after {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .pt-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border: 1px solid var(--gold);
+            font-size: 9px;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 28px;
+        }
+
+        .pt-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(28px, 3vw, 42px);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .pt-desc {
+            font-size: 12px;
+            line-height: 1.9;
+            color: rgba(242, 239, 233, 0.45);
+            margin-bottom: 32px;
+        }
+
+        .pt-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pt-list li {
+            font-size: 11px;
+            letter-spacing: 0.05em;
+            color: rgba(242, 239, 233, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pt-list li::before {
+            content: '';
+            width: 16px;
+            height: 1px;
+            background: var(--gold);
+            flex-shrink: 0;
+        }
+
+        /* HOW IT WORKS */
+        #process {
+            border-top: 1px solid var(--border);
+        }
+
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin-top: 64px;
+            border: 1px solid var(--border);
+        }
+
+        .process-step {
+            padding: 48px 56px;
+            border-bottom: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 80px 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .process-step:last-child {
+            border-bottom: none;
+        }
+
+        .process-step:hover {
+            background: var(--gold-dim);
+        }
+
+        .step-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 64px;
+            color: rgba(201, 168, 76, 0.2);
+            line-height: 1;
+        }
+
+        .step-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        .step-desc {
+            font-size: 12px;
+            line-height: 1.9;
+            color: rgba(242, 239, 233, 0.45);
+        }
+
+        /* TESTIMONIAL / TRUST */
+        #trust {
+            background: linear-gradient(135deg, rgba(201, 168, 76, 0.04) 0%, transparent 60%);
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .trust-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(24px, 3vw, 42px);
+            font-weight: 300;
+            font-style: italic;
+            max-width: 700px;
+            margin: 48px auto;
+            line-height: 1.5;
+            color: rgba(242, 239, 233, 0.8);
+        }
+
+        .trust-author {
+            font-size: 11px;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .trust-logos {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 64px;
+            margin-top: 80px;
+            flex-wrap: wrap;
+        }
+
+        .trust-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 22px;
+            letter-spacing: 0.2em;
+            color: rgba(242, 239, 233, 0.15);
+            transition: color 0.3s;
+        }
+
+        .trust-logo:hover {
+            color: rgba(242, 239, 233, 0.4);
+        }
+
+        /* CTA */
+        #cta {
+            padding: 160px 48px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-top: 1px solid var(--border);
+        }
+
+        #cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(201, 168, 76, 0.08) 0%, transparent 70%);
+        }
+
+        .cta-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(56px, 10vw, 140px);
+            line-height: 0.9;
+            letter-spacing: 0.05em;
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        .cta-sub {
+            font-size: 14px;
+            color: rgba(242, 239, 233, 0.45);
+            margin-bottom: 56px;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .cta-form {
+            display: flex;
+            gap: 0;
+            max-width: 480px;
+            margin: 0 auto;
+            border: 1px solid var(--border);
+        }
+
+        .cta-input {
+            flex: 1;
+            padding: 18px 24px;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--paper);
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+        }
+
+        .cta-input::placeholder {
+            color: rgba(242, 239, 233, 0.25);
+        }
+
+        .cta-submit {
+            padding: 18px 32px;
+            background: var(--gold);
+            border: none;
+            cursor: none;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink);
+            transition: opacity 0.3s;
+        }
+
+        .cta-submit:hover {
+            opacity: 0.85;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 48px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 22px;
+            letter-spacing: 0.2em;
+        }
+
+        .footer-logo span {
+            color: var(--gold);
+        }
+
+        .footer-copy {
+            font-size: 11px;
+            color: rgba(242, 239, 233, 0.25);
+            letter-spacing: 0.1em;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(242, 239, 233, 0.3);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        /* MOBILE */
+        @media(max-width:768px) {
+            nav {
+                padding: 20px 24px;
+            }
+
+            nav.scrolled {
+                padding: 14px 24px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 80px 24px;
+            }
+
+            #problem {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .problem-visual {
+                height: 300px;
+            }
+
+            .stats-strip {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .partner-types {
+                grid-template-columns: 1fr;
+            }
+
+            .process-step {
+                grid-template-columns: 48px 1fr;
+            }
+
+            .step-desc {
+                display: none;
+            }
+
+            .trust-logos {
+                gap: 32px;
+            }
+
+            .cta-form {
+                flex-direction: column;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CURSOR -->
+    <div class="cur" id="curDot">
+        <div class="cur-dot"></div>
+    </div>
+    <div class="cur-ring" id="curRing"></div>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="loader-word">NEX<span>US</span></div>
+        <div class="loader-line"></div>
+        <div class="loader-sub">CRM Platform — Yuklanmoqda</div>
+    </div>
+
+    <!-- NAV -->
+    <nav id="nav">
+        <div class="nav-logo">NEX<span>US</span></div>
+        <ul class="nav-links">
+            <li><a href="#features">Imkoniyatlar</a></li>
+            <li><a href="#partners">Hamkorlar</a></li>
+            <li><a href="#process">Jarayon</a></li>
+        </ul>
+        <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Hamkor
+            bo'lish</button>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="grid-bg"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+
+        <p class="hero-eyebrow">Klinika & Ta'lim uchun platforma</p>
+        <h1 class="hero-title">
+            BIZNES<br>
+            <span class="line-gold">BOSHQARUVI</span>
+            <span class="line-italic">yangi darajada.</span>
+        </h1>
+        <p class="hero-desc">
+            Klinikalar va ta'lim markazlari uchun yaratilgan yagona CRM tizimi.
+            Mijozlaringizni jalb qiling, saqlang va kengaytiring —
+            hamkor bo'ling va raqobatdan o'ting.
+        </p>
+        <div class="hero-actions">
+            <button class="btn-primary"
+                onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Hamkorlikni
+                boshlash</button>
+            <button class="btn-ghost"
+                onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Platformani
+                ko'rish</button>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats-strip">
+        <div class="stat-item reveal">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Faol hamkor</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+            <div class="stat-num">98%</div>
+            <div class="stat-label">Mijoz saqlanish darajasi</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+            <div class="stat-num">3x</div>
+            <div class="stat-label">Daromad o'sishi</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+            <div class="stat-num">24/7</div>
+            <div class="stat-label">Texnik qo'llab-quvvatlash</div>
+        </div>
+    </div>
+
+    <!-- PROBLEM -->
+    <section id="problem">
+        <div class="problem-left">
+            <p class="section-tag reveal">Muammo</p>
+            <h2 class="section-title reveal">Biznesingiz
+                <em>tartibsiz</em>
+                bo'lmasin.
+            </h2>
+            <p style="font-size:13px;line-height:1.9;color:rgba(242,239,233,0.45);margin-bottom:48px;" class="reveal">
+                Ko'pchilik klinikalar va o'quv markazlari hali ham Excel va qo'lda yozuvlar bilan ishlamoqda. Bu vaqtni
+                yo'qotish, mijozlarni yo'qotish degani.
+            </p>
+            <ul class="problem-list">
+                <li class="problem-item reveal">
+                    <span class="p-num">01</span>
+                    <div class="p-text">
+                        <div class="p-title">Mijozlar ma'lumoti tarqoq</div>
+                        <div class="p-desc">Har bir xodim o'z daftarida. Hech kim umumiy rasmni ko'rmaydi.</div>
+                    </div>
+                </li>
+                <li class="problem-item reveal reveal-delay-1">
+                    <span class="p-num">02</span>
+                    <div class="p-text">
+                        <div class="p-title">Qo'ng'iroqlar va uchrashuvlar unutiladi</div>
+                        <div class="p-desc">Eslatmalar yo'q, avtomatlashtirish yo'q — mijoz ketadi.</div>
+                    </div>
+                </li>
+                <li class="problem-item reveal reveal-delay-2">
+                    <span class="p-num">03</span>
+                    <div class="p-text">
+                        <div class="p-title">Tahlil va hisobot yo'q</div>
+                        <div class="p-desc">Nima ishlaydi, nima ishlamaydi — bilishning iloji yo'q.</div>
+                    </div>
+                </li>
+                <li class="problem-item reveal reveal-delay-3">
+                    <span class="p-num">04</span>
+                    <div class="p-text">
+                        <div class="p-title">Marketing samarasiz</div>
+                        <div class="p-desc">Reklama ketadi, lekin qaysi kanal natija berayotganini bilmaysiz.</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="problem-visual reveal reveal-delay-2">
+            <div class="visual-grid-overlay"></div>
+            <div class="visual-icon">CRM</div>
+            <div class="floating-card c1">
+                <span class="card-val">+47%</span>
+                Mijoz saqlanishi
+            </div>
+            <div class="floating-card c2">
+                <span class="card-val">2.4x</span>
+                Tezroq boshqaruv
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+        <div class="features-header">
+            <p class="section-tag reveal" style="justify-content:center">Yechim</p>
+            <h2 class="section-title reveal">Bir tizim. <em>Cheksiz imkoniyat.</em></h2>
+            <p style="font-size:13px;color:rgba(242,239,233,0.4);max-width:480px;margin:0 auto;line-height:1.9;"
+                class="reveal">
+                NEXUS CRM — klinika va ta'lim sohasiga maxsus yaratilgan, hamkorlarga tayyor platforma.
+            </p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon">🏥</div>
+                <div class="feature-title">Mijoz boshqaruvi</div>
+                <p class="feature-desc">Har bir mijozning tarixi, uchrashuvlari, to'lovlari va muloqoti — bir joyda.
+                    Hech narsa unutilmaydi.</p>
+                <div class="feature-num">01</div>
+            </div>
+            <div class="feature-card reveal reveal-delay-1">
+                <div class="feature-icon">📅</div>
+                <div class="feature-title">Aqlli jadval</div>
+                <p class="feature-desc">Avtomatik eslatmalar, onlayn yozilish, xodimlar jadvali — barchasi
+                    sinxronlashgan.</p>
+                <div class="feature-num">02</div>
+            </div>
+            <div class="feature-card reveal reveal-delay-2">
+                <div class="feature-icon">📊</div>
+                <div class="feature-title">Real-time tahlil</div>
+                <p class="feature-desc">Daromad, mijoz oqimi, xodim samaradorligi — live dashboard orqali kuzating.</p>
+                <div class="feature-num">03</div>
+            </div>
+            <div class="feature-card reveal reveal-delay-1">
+                <div class="feature-icon">📢</div>
+                <div class="feature-title">Marketing avtomatizatsiya</div>
+                <p class="feature-desc">SMS, email, Telegram — avtomatik kampaniyalar bilan mijozlarni qaytaring.</p>
+                <div class="feature-num">04</div>
+            </div>
+            <div class="feature-card reveal reveal-delay-2">
+                <div class="feature-icon">💳</div>
+                <div class="feature-title">To'lov va moliya</div>
+                <p class="feature-desc">Onlayn to'lovlar, qarz nazorati, cheklar — moliyaviy tartib bir tugmada.</p>
+                <div class="feature-num">05</div>
+            </div>
+            <div class="feature-card reveal reveal-delay-3">
+                <div class="feature-icon">🤝</div>
+                <div class="feature-title">White-label</div>
+                <p class="feature-desc">Hamkorlar o'z brendlari ostida tizimni ishlatishi mumkin. Sizning logotip,
+                    sizning ranglar.</p>
+                <div class="feature-num">06</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNER TYPES -->
+    <section id="partners">
+        <p class="section-tag reveal">Kimlar uchun</p>
+        <h2 class="section-title reveal">Ikki yo'nalish. <em>Bitta kuchli platforma.</em></h2>
+        <div class="partner-types">
+            <div class="partner-type reveal">
+                <div class="pt-badge">Klinikalar uchun</div>
+                <h3 class="pt-title">Tibbiy markazlar va klinikalar</h3>
+                <p class="pt-desc">Bemor boshqaruvini zamonaviy darajaga olib chiqing. Qabul, tashxis, davolash, to'lov
+                    — to'liq tsikl.</p>
+                <ul class="pt-list">
+                    <li>Bemor kartochkasi va tibbiy tarix</li>
+                    <li>Shifokor jadvali va qabul boshqaruvi</li>
+                    <li>Retsept va tahlil natijalari</li>
+                    <li>Sug'urta va to'lov integratsiyasi</li>
+                    <li>Bemor fidoyiligi dasturi</li>
+                </ul>
+            </div>
+            <div class="partner-type reveal reveal-delay-2">
+                <div class="pt-badge">Ta'lim markazlari uchun</div>
+                <h3 class="pt-title">O'quv markazlari va akademiyalar</h3>
+                <p class="pt-desc">O'quvchilarni topishdan tortib sertifikat berishgacha — butun jarayon
+                    avtomatlashtirilgan.</p>
+                <ul class="pt-list">
+                    <li>Lead va talaba boshqaruvi</li>
+                    <li>Dars jadvali va davomat nazorati</li>
+                    <li>To'lov va oylik kuzatish</li>
+                    <li>O'qituvchi samaradorligi tahlili</li>
+                    <li>Ota-ona va talaba portali</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process">
+        <p class="section-tag reveal">Qanday boshlaymiz</p>
+        <h2 class="section-title reveal">To'rt qadam. <em>Yangi hayot.</em></h2>
+        <div class="process-steps">
+            <div class="process-step reveal">
+                <div class="step-num">01</div>
+                <div class="step-title">Muloqot va tahlil</div>
+                <div class="step-desc">Biz sizning biznesingizni o'rganamiz. Qanday muammolar bor, nima kerak —
+                    barchasini aniqlaymiz.</div>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-num">02</div>
+                <div class="step-title">Tizimni sozlash</div>
+                <div class="step-desc">NEXUS CRM sizning yo'nalishingizga moslashtiriladi. Brend, til, jarayon — hammasi
+                    siz uchun.</div>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-num">03</div>
+                <div class="step-title">Onboarding va o'rgatish</div>
+                <div class="step-desc">Jamoangizni o'rgatamiz. Jonli treninglar va video darslar bilan hamma tayyor
+                    bo'ladi.</div>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-num">04</div>
+                <div class="step-title">Ishga tushirish va qo'llab-quvvatlash</div>
+                <div class="step-desc">Tizim ishlaydi, siz o'sasiz. Biz 24/7 yoningizda — muammo bo'lsa darhol hal
+                    qilamiz.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST -->
+    <section id="trust">
+        <p class="section-tag reveal" style="justify-content:center">Ishonch</p>
+        <blockquote class="trust-quote reveal">
+            "NEXUS CRM ni joriy etgandan so'ng klinikamizda mijoz saqlanishi 40% ga oshdi. Endi hamma narsa nazorat
+            ostida."
+        </blockquote>
+        <div class="trust-author reveal">Dr. Azimov — Toshkent, Medlife Klinikasi</div>
+
+        <div class="trust-logos">
+            <div class="trust-logo reveal">MEDLIFE</div>
+            <div class="trust-logo reveal reveal-delay-1">BRAINIAC EDU</div>
+            <div class="trust-logo reveal reveal-delay-2">SALOMATLIK+</div>
+            <div class="trust-logo reveal reveal-delay-3">SMART ACADEMY</div>
+            <div class="trust-logo reveal reveal-delay-4">VITA CLINIC</div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta">
+        <h2 class="cta-title reveal">HAMKOR<br><span style="color:var(--gold)">BO'LING</span></h2>
+        <p class="cta-sub reveal">Biznesingizni keyingi bosqichga olib chiqishga tayyormisiz? Telefon raqamingizni
+            qoldiring — biz siz bilan bog'lanamiz.</p>
+        <div class="cta-form reveal">
+            <input type="tel" class="cta-input" placeholder="+998 __ ___ __ __" id="phoneInput">
+            <button class="cta-submit" onclick="submitForm()">Yuborish →</button>
+        </div>
+        <p style="font-size:11px;color:rgba(242,239,233,0.2);margin-top:20px;letter-spacing:0.1em;" class="reveal">
+            * Bepul konsultatsiya. Majburiyat yo'q.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">NEX<span>US</span> CRM</div>
+        <ul class="footer-links">
+            <li><a href="#">Telegram</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Aloqa</a></li>
+        </ul>
+        <div class="footer-copy">© 2025 NEXUS CRM. Barcha huquqlar himoyalangan.</div>
+    </footer>
+
+    <script>
+        // CURSOR
+        const dot = document.getElementById('curDot').querySelector('.cur-dot');
+        const ring = document.getElementById('curRing');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+
+        document.addEventListener('mousemove', e => {
+            mx = e.clientX; my = e.clientY;
+            dot.parentElement.style.transform = `translate(${mx}px,${my}px)`;
+        });
+
+        function animRing() {
+            rx += (mx - rx) * 0.12;
+            ry += (my - ry) * .12;
+            ring.style.transform = `translate(${rx - 18}px,${ry - 18}px)`;
+            requestAnimationFrame(animRing);
+        }
+        animRing();
+
+        document.querySelectorAll('button,a,.feature-card,.partner-type,.stat-item,.process-step').forEach(el => {
+            el.addEventListener('mouseenter', () => ring.style.transform += ' scale(1.8)');
+            el.addEventListener('mouseleave', () => { });
+        });
+
+        // LOADER
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('gone');
+            }, 2200);
+        });
+
+        // NAV SCROLL
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        // SCROLL REVEAL
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('visible'); }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // FORM SUBMIT
+        function submitForm() {
+            const phone = document.getElementById('phoneInput').value.trim();
+            if (!phone) return;
+            const btn = document.querySelector('.cta-submit');
+            btn.textContent = 'Yuborildi ✓';
+            btn.style.background = '#1a9b8a';
+            setTimeout(() => {
+                btn.textContent = 'Yuborish →';
+                btn.style.background = 'var(--gold)';
+                document.getElementById('phoneInput').value = '';
+            }, 3000);
+        }
+
+        // Keyboard Enter for form
+        document.getElementById('phoneInput').addEventListener('keydown', e => {
+            if (e.key === 'Enter') submitForm();
+        });
+    </script>
+</body>
+
+</html>

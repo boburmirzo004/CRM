@@ -1,0 +1,347 @@
+
+tree -I '__pycache__|*.pyc|migrations|.git|node_modules'
+
+
+.
+├── apps
+│   ├── __init__.py
+│   ├── clinic
+│   │   ├── __init__.py
+│   │   ├── appointments
+│   │   │   ├── __init__.py
+│   │   │   ├── admin.py
+│   │   │   ├── apps.py
+│   │   │   ├── models
+│   │   │   │   └── __init__.py
+│   │   │   ├── tests
+│   │   │   │   └── __init__.py
+│   │   │   ├── urls
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── v1.py
+│   │   │   └── views
+│   │   │       └── __init__.py
+│   │   ├── doctors
+│   │   │   ├── __init__.py
+│   │   │   ├── admin.py
+│   │   │   ├── apps.py
+│   │   │   ├── models
+│   │   │   │   └── __init__.py
+│   │   │   ├── tests
+│   │   │   │   └── __init__.py
+│   │   │   ├── urls
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── v1.py
+│   │   │   └── views
+│   │   │       └── __init__.py
+│   │   ├── patients
+│   │   │   ├── __init__.py
+│   │   │   ├── admin.py
+│   │   │   ├── apps.py
+│   │   │   ├── models
+│   │   │   │   └── __init__.py
+│   │   │   ├── tests
+│   │   │   │   └── __init__.py
+│   │   │   ├── urls
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── v1.py
+│   │   │   └── views
+│   │   │       └── __init__.py
+│   │   ├── pharmacies
+│   │   │   ├── __init__.py
+│   │   │   ├── admin.py
+│   │   │   ├── apps.py
+│   │   │   ├── models
+│   │   │   │   └── __init__.py
+│   │   │   ├── tests
+│   │   │   │   └── __init__.py
+│   │   │   ├── urls
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── v1.py
+│   │   │   └── views
+│   │   │       └── __init__.py
+│   │   └── prescriptions
+│   │       ├── __init__.py
+│   │       ├── admin.py
+│   │       ├── apps.py
+│   │       ├── models
+│   │       │   └── __init__.py
+│   │       ├── tests
+│   │       │   └── __init__.py
+│   │       ├── urls
+│   │       │   ├── __init__.py
+│   │       │   └── v1.py
+│   │       └── views
+│   │           └── __init__.py
+│   ├── core
+│   │   ├── __init__.py
+│   │   ├── chat
+│   │   │   ├── __init__.py
+│   │   │   ├── admin.py
+│   │   │   ├── apps.py
+│   │   │   ├── consumers
+│   │   │   │   └── __init__.py
+│   │   │   ├── models
+│   │   │   │   └── __init__.py
+│   │   │   ├── routing
+│   │   │   │   └── __init__.py
+│   │   │   ├── tests
+│   │   │   │   └── __init__.py
+│   │   │   └── views
+│   │   │       └── __init__.py
+│   │   ├── notifications
+│   │   │   ├── __init__.py
+│   │   │   ├── admin.py
+│   │   │   ├── apps.py
+│   │   │   ├── channels
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── email.py
+│   │   │   │   ├── push.py
+│   │   │   │   └── sms.py
+│   │   │   ├── models
+│   │   │   │   └── __init__.py
+│   │   │   ├── services
+│   │   │   │   └── __init__.py
+│   │   │   ├── tasks.py
+│   │   │   ├── tests
+│   │   │   │   └── __init__.py
+│   │   │   ├── urls
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── v1.py
+│   │   │   └── views
+│   │   │       └── __init__.py
+│   │   ├── reports
+│   │   │   ├── __init__.py
+│   │   │   ├── admin.py
+│   │   │   ├── apps.py
+│   │   │   ├── clinic
+│   │   │   │   └── __init__.py
+│   │   │   ├── education
+│   │   │   │   └── __init__.py
+│   │   │   ├── models
+│   │   │   │   └── __init__.py
+│   │   │   ├── services
+│   │   │   │   └── __init__.py
+│   │   │   ├── tests
+│   │   │   │   └── __init__.py
+│   │   │   ├── urls
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── v1.py
+│   │   │   └── views
+│   │   │       └── __init__.py
+│   │   └── users
+│   │       ├── __init__.py
+│   │       ├── admin.py
+│   │       ├── apps.py
+│   │       ├── models
+│   │       │   ├── __init__.py
+│   │       │   ├── device.py
+│   │       │   ├── permissions.py
+│   │       │   ├── user_permissions.py
+│   │       │   └── users.py
+│   │       ├── tests
+│   │       │   └── __init__.py
+│   │       ├── urls
+│   │       │   ├── __init__.py
+│   │       │   └── v1.py
+│   │       └── views
+│   │           └── __init__.py
+│   ├── education
+│   │   ├── __init__.py
+│   │   ├── attendance
+│   │   │   ├── __init__.py
+│   │   │   ├── admin.py
+│   │   │   ├── apps.py
+│   │   │   ├── models
+│   │   │   │   └── __init__.py
+│   │   │   ├── tests
+│   │   │   │   └── __init__.py
+│   │   │   ├── urls
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── v1.py
+│   │   │   └── views
+│   │   │       └── __init__.py
+│   │   ├── groups
+│   │   │   ├── __init__.py
+│   │   │   ├── admin.py
+│   │   │   ├── apps.py
+│   │   │   ├── models
+│   │   │   │   └── __init__.py
+│   │   │   ├── tests
+│   │   │   │   └── __init__.py
+│   │   │   ├── urls
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── v1.py
+│   │   │   └── views
+│   │   │       └── __init__.py
+│   │   ├── notes
+│   │   │   ├── __init__.py
+│   │   │   ├── admin.py
+│   │   │   ├── apps.py
+│   │   │   ├── models
+│   │   │   │   └── __init__.py
+│   │   │   ├── tests
+│   │   │   │   └── __init__.py
+│   │   │   ├── urls
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── v1.py
+│   │   │   └── views
+│   │   │       └── __init__.py
+│   │   ├── payments
+│   │   │   ├── __init__.py
+│   │   │   ├── admin.py
+│   │   │   ├── apps.py
+│   │   │   ├── models
+│   │   │   │   └── __init__.py
+│   │   │   ├── tests
+│   │   │   │   └── __init__.py
+│   │   │   ├── urls
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── v1.py
+│   │   │   └── views
+│   │   │       └── __init__.py
+│   │   ├── schedules
+│   │   │   ├── __init__.py
+│   │   │   ├── admin.py
+│   │   │   ├── apps.py
+│   │   │   ├── models
+│   │   │   │   └── __init__.py
+│   │   │   ├── tests
+│   │   │   │   └── __init__.py
+│   │   │   ├── urls
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── v1.py
+│   │   │   └── views
+│   │   │       └── __init__.py
+│   │   ├── students
+│   │   │   ├── __init__.py
+│   │   │   ├── admin.py
+│   │   │   ├── apps.py
+│   │   │   ├── models
+│   │   │   │   └── __init__.py
+│   │   │   ├── tests
+│   │   │   │   └── __init__.py
+│   │   │   ├── urls
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── v1.py
+│   │   │   └── views
+│   │   │       └── __init__.py
+│   │   └── teachers
+│   │       ├── __init__.py
+│   │       ├── admin.py
+│   │       ├── apps.py
+│   │       ├── models
+│   │       │   └── __init__.py
+│   │       ├── tests
+│   │       │   └── __init__.py
+│   │       ├── urls
+│   │       │   ├── __init__.py
+│   │       │   └── v1.py
+│   │       └── views
+│   │           └── __init__.py
+│   ├── organizations
+│   │   ├── __init__.py
+│   │   ├── admin.py
+│   │   ├── apps.py
+│   │   ├── models
+│   │   │   └── __init__.py
+│   │   ├── tests
+│   │   │   └── __init__.py
+│   │   ├── urls
+│   │   │   ├── __init__.py
+│   │   │   └── v1.py
+│   │   └── views
+│   │       └── __init__.py
+│   ├── shared
+│   │   ├── __init__.py
+│   │   ├── apps.py
+│   │   ├── exceptions
+│   │   │   ├── __init__.py
+│   │   │   ├── custom_exceptions.py
+│   │   │   ├── handler.py
+│   │   │   └── translator.py
+│   │   ├── integrations
+│   │   │   ├── __init__.py
+│   │   │   ├── click.py
+│   │   │   ├── payme.py
+│   │   │   ├── sms
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── eskiz.py
+│   │   │   │   └── playmobile.py
+│   │   │   └── uzcard.py
+│   │   ├── messages
+│   │   │   ├── __init__.py
+│   │   │   ├── common.py
+│   │   │   ├── shared.py
+│   │   │   ├── types.py
+│   │   │   ├── users.py
+│   │   │   └── versions.py
+│   │   ├── middlewares
+│   │   │   ├── __init__.py
+│   │   │   └── logging.py
+│   │   ├── models
+│   │   │   ├── __init__.py
+│   │   │   └── models.py
+│   │   ├── payments
+│   │   │   ├── __init__.py
+│   │   │   ├── enums.py
+│   │   │   ├── models.py
+│   │   │   ├── providers
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── base.py
+│   │   │   │   ├── click.py
+│   │   │   │   └── payme.py
+│   │   │   ├── serializers.py
+│   │   │   └── services.py
+│   │   ├── permissions
+│   │   │   └── __init__.py
+│   │   ├── serializers
+│   │   │   └── __init__.py
+│   │   ├── tests
+│   │   │   ├── __init__.py
+│   │   │   ├── clinic
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── test_appointments.py
+│   │   │   ├── core
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── test_auth.py
+│   │   │   │   └── test_chat.py
+│   │   │   └── education
+│   │   │       ├── __init__.py
+│   │   │       └── test_attendance.py
+│   │   ├── utils
+│   │   │   ├── __init__.py
+│   │   │   ├── custom_current_host.py
+│   │   │   ├── custom_pagination.py
+│   │   │   ├── custom_response.py
+│   │   │   ├── decorators.py
+│   │   │   └── telegram_alerts.py
+│   │   └── validators
+│   │       └── __init__.py
+│   └── urls
+│       ├── __init__.py
+│       └── v1.py
+├── arxitektura.md
+├── config
+│   ├── __init__.py
+│   ├── asgi.py
+│   ├── config.py
+│   ├── log_config.py
+│   ├── settings
+│   │   ├── __init__.py
+│   │   ├── base.py
+│   │   ├── dev.py
+│   │   └── prod.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+├── docker
+│   ├── Dockerfile
+│   ├── docker-compose.yml
+│   └── nginx
+│       └── nginx.conf
+├── files_structure.md
+├── manage.py
+├── poetry.lock
+├── poetry.toml
+└── pyproject.toml
+

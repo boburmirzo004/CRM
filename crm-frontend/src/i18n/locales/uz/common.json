@@ -1,0 +1,29 @@
+{
+  "nav": {
+    "dashboard": "Boshqaruv paneli",
+    "patients": "Bemorlar",
+    "appointments": "Uchrashuvlar",
+    "students": "O'quvchilar",
+    "attendance": "Davomat",
+    "settings": "Sozlamalar",
+    "logout": "Chiqish"
+  },
+  "actions": {
+    "add": "Qo'shish",
+    "edit": "Tahrirlash",
+    "delete": "O'chirish",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "search": "Qidirish",
+    "filter": "Filter",
+    "export": "Eksport"
+  },
+  "status": {
+    "active": "Faol",
+    "inactive": "Nofaol",
+    "pending": "Kutilmoqda",
+    "confirmed": "Tasdiqlangan",
+    "cancelled": "Bekor qilingan",
+    "completed": "Yakunlangan"
+  }
+}

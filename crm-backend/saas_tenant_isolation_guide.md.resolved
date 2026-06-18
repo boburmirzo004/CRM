@@ -1,0 +1,169 @@
+# SaaS Tenant Data Isolation & RBAC Implementation Guide
+
+This guide details how to implement absolute data segregation and Role-Based Access Control (RBAC) in your Django backend and React frontend. This ensures a Clinic Admin only sees clinic features/data, an Education Admin only sees education features/data, and the SuperAdmin remains isolated.
+
+---
+
+## 🖥️ 1. Frontend: Dynamic UI & Route Protection (React)
+
+You already have an excellent foundation for this in your [App.tsx](file:///Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/App.tsx)! We enforce isolation in two places: **Routing** and **Sidebar Navigation**.
+
+### A. Routing Isolation (Your current setup in App.tsx)
+You are already conditionally rendering route trees based on the user's `org_type` and `role`. This is the perfect approach:
+
+```tsx
+// 1. Clinic Only Module
+{user?.org_type === 'clinic' && (
+  <Route path="/clinic">
+    <Route path="dashboard" element={<ClinicDashboard />} />
+    {/* Admin/Doctor Only Pages */}
+    {(user.role === 'admin' || user.role === 'doctor') && (
+      <Route path="patients" element={<Patients />} />
+    )}
+  </Route>
+)}
+```
+
+### B. Sidebar Dynamic Navigation (Sidebar.tsx)
+Filter navigation links dynamically in your sidebar based on the user's organization type and privileges:
+
+```tsx
+// Example Sidebar logic in React
+const navigationItems = [
+  // Shared links
+  { name: 'Profile', path: '/shared/profile', icon: UserIcon, roles: ['all'], orgs: ['clinic', 'education'] },
+  
+  // Clinic only links
+  { name: 'Patients', path: '/clinic/patients', icon: PatientsIcon, roles: ['admin', 'doctor'], orgs: ['clinic'] },
+  { name: 'Prescriptions', path: '/clinic/prescriptions', icon: PillIcon, roles: ['admin', 'doctor', 'patient'], orgs: ['clinic'] },
+  
+  // Education only links
+  { name: 'Students', path: '/education/students', icon: StudentsIcon, roles: ['admin', 'teacher'], orgs: ['education'] },
+  { name: 'Grades', path: '/education/grades', icon: GradeIcon, roles: ['admin', 'teacher', 'student'], orgs: ['education'] },
+];
+
+// Filter items
+const visibleItems = navigationItems.filter(item => 
+  item.orgs.includes(user.org_type) && 
+  (item.roles.includes('all') || item.roles.includes(user.role))
+);
+```
+
+---
+
+## 🛡️ 2. Backend: Secure Database Tenant Isolation (Django DRF)
+
+To prevent data leakage (e.g., Clinic A searching and seeing Clinic B's patients), you must enforce isolation at the **Database level**. 
+
+Here is the professional 3-step implementation in Django REST Framework (DRF):
+
+### Step 1: Define a Tenant Base Model
+Every isolated table in your database must inherit from a base model that contains an `organization` or `tenant` foreign key.
+
+```python
+# crm-backend/apps/core/models.py
+from django.db import models
+
+class TenantModel(models.Model):
+    # Every patient, student, course, or appointment belongs to a tenant
+    tenant = models.ForeignKey(
+        'tenants.Tenant', 
+        on_delete=models.CASCADE, 
+        related_name="%(class)s_records"
+    )
+
+    class Meta:
+        abstract = True
+```
+
+---
+
+### Step 2: Write a Tenant Filtering Mixin for Views
+Instead of manually filtering inside every view, create a custom ViewSet mixin. It automatically filters all `GET`, `POST`, `PUT`, `DELETE` queries to match the logged-in user's `tenant_id`.
+
+```python
+# crm-backend/apps/core/mixins.py
+from rest_framework import exceptions
+
+class TenantQuerySetMixin:
+    """
+    Ensures all database operations are isolated strictly to the user's tenant.
+    """
+    def get_queryset(self):
+        user = self.request.user
+        
+        # SuperAdmin has access to everything
+        if user.is_superuser:
+            return super().get_queryset()
+            
+        # Standard users are locked to their own organization
+        if not hasattr(user, 'tenant_id') or not user.tenant_id:
+            raise exceptions.PermissionDenied("User does not belong to a valid tenant.")
+            
+        # Automatically filter the database query!
+        return super().get_queryset().filter(tenant_id=user.tenant_id)
+
+    def perform_create(self, serializer):
+        # Automatically assign the logged-in user's tenant when creating records
+        serializer.save(tenant_id=self.request.user.tenant_id)
+```
+
+**How you use this Mixin in your views:**
+```python
+# crm-backend/apps/patients/views.py
+from rest_framework import viewsets
+from apps.core.mixins import TenantQuerySetMixin
+from .models import Patient
+from .serializers import PatientSerializer
+
+class PatientViewSet(TenantQuerySetMixin, viewsets.ModelViewSet):
+    queryset = Patient.objects.all()
+    serializer_class = PatientSerializer
+    
+    # 🌟 THAT'S IT! 
+    # Any query (e.g. GET /api/patients/?search=Jamshid) will ONLY return patients 
+    # belonging to this admin's specific clinic!
+```
+
+---
+
+### Step 3: Implement Custom DRF Permission Classes
+Enforce granular role checking (e.g., allowing doctors to read prescriptions but preventing teachers/students from accessing them):
+
+```python
+# crm-backend/apps/core/permissions.py
+from rest_framework import permissions
+
+class IsClinicStaff(permissions.BasePermission):
+    """
+    Allows access only to Clinic staff (Admins or Doctors).
+    """
+    def has_permission(self, request, view):
+        user = request.user
+        if not user or not user.is_authenticated:
+            return False
+            
+        # Must be clinic type and have admin/doctor role
+        return user.org_type == 'clinic' and user.role in ['admin', 'doctor']
+
+class IsEducationStaff(permissions.BasePermission):
+    """
+    Allows access only to Educational staff (Admins or Teachers).
+    """
+    def has_permission(self, request, view):
+        user = request.user
+        if not user or not user.is_authenticated:
+            return False
+            
+        return user.org_type == 'education' and user.role in ['admin', 'teacher']
+```
+
+---
+
+## 🔒 Summary of Security Safeguards
+
+| Layer | Responsibility | Mechanism |
+| :--- | :--- | :--- |
+| **Frontend UI** | Visual Cleanliness | React conditional routing on `user.org_type` and `user.role` (No menu clutter). |
+| **Backend API** | Data Protection | `TenantQuerySetMixin` automatically appends `WHERE tenant_id = X` to every database query. |
+| **API Endpoints** | Authorization | DRF Permission Classes (`IsClinicStaff`, `IsEducationStaff`) reject illegal cross-org requests. |

@@ -1,0 +1,150 @@
+
+> crm-frontend@0.0.0 lint
+> eslint .
+
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/components/UI.tsx
+   2:103  error    'SettingsIcon' is defined but never used                                                                       @typescript-eslint/no-unused-vars
+  38:6    warning  React Hook useEffect has a missing dependency: 'setCmdOpen'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  85:67   error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/hooks/useApp.tsx
+  62:17  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/layouts/AppLayout.tsx
+    3:37   error  'Activity' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+    3:72   error  'Shield' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+  209:169  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  249:12   error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/layouts/AppLayout.tsx:249:12
+  247 |
+  248 |         <div className="content-area">
+> 249 |           <PageComponent />
+      |            ^^^^^^^^^^^^^ This component is created during render
+  250 |         </div>
+  251 |       </main>
+  252 |     </div>
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/layouts/AppLayout.tsx:156:51
+  154 |     return `${workspace}:${activeTab}`;
+  155 |   };
+> 156 |   const PageComponent = pageMap[getPageKey()] || (() => <div className="empty-state"><p>Page not found</p></div>);
+      |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ The component is created during render here
+  157 |
+  158 |   return (
+  159 |     <div className="app-shell">  react-hooks/static-components
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/auth/Signup.tsx
+  2:22  error  'User' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/clinic/Analytics.tsx
+  2:10  error  'BarChart3' is defined but never used     @typescript-eslint/no-unused-vars
+  2:21  error  'TrendingUp' is defined but never used    @typescript-eslint/no-unused-vars
+  2:33  error  'Users' is defined but never used         @typescript-eslint/no-unused-vars
+  2:40  error  'Calendar' is defined but never used      @typescript-eslint/no-unused-vars
+  2:50  error  'DollarSign' is defined but never used    @typescript-eslint/no-unused-vars
+  2:62  error  'ArrowUpRight' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/clinic/Dashboard.tsx
+  2:70  error  'Clock' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/clinic/MedicalRecords.tsx
+  2:51  error  'Plus' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/clinic/Patients.tsx
+   2:24  error  'Filter' is defined but never used        @typescript-eslint/no-unused-vars
+   2:42  error  'MoreVertical' is defined but never used  @typescript-eslint/no-unused-vars
+   2:56  error  'Mail' is defined but never used          @typescript-eslint/no-unused-vars
+   2:62  error  'Phone' is defined but never used         @typescript-eslint/no-unused-vars
+  22:54  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/clinic/Prescriptions.tsx
+   2:16  error  'Search' is defined but never used        @typescript-eslint/no-unused-vars
+  16:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/education/Attendance.tsx
+  2:50  error  'ChevronLeft' is defined but never used   @typescript-eslint/no-unused-vars
+  2:63  error  'ChevronRight' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/education/Courses.tsx
+   2:57  error  'Trash2' is defined but never used        @typescript-eslint/no-unused-vars
+  18:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/education/Dashboard.tsx
+  2:10  error  'TrendingUp' is defined but never used     @typescript-eslint/no-unused-vars
+  2:61  error  'ArrowUpRight' is defined but never used   @typescript-eslint/no-unused-vars
+  2:89  error  'AlertTriangle' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/education/Students.tsx
+   2:53  error  'Mail' is defined but never used          @typescript-eslint/no-unused-vars
+   2:59  error  'ChevronLeft' is defined but never used   @typescript-eslint/no-unused-vars
+   2:72  error  'ChevronRight' is defined but never used  @typescript-eslint/no-unused-vars
+  19:54  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/education/Timetable.tsx
+  15:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/shared/Billing.tsx
+  1:17  error  'useState' is defined but never used      @typescript-eslint/no-unused-vars
+  2:32  error  'CheckCircle2' is defined but never used  @typescript-eslint/no-unused-vars
+  2:46  error  'ArrowUpRight' is defined but never used  @typescript-eslint/no-unused-vars
+  2:60  error  'Shield' is defined but never used        @typescript-eslint/no-unused-vars
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/shared/Chat.tsx
+  2:56  error  'Heart' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/shared/Payment.tsx
+  2:49  error  'Zap' is defined but never used        @typescript-eslint/no-unused-vars
+  2:54  error  'Users' is defined but never used      @typescript-eslint/no-unused-vars
+  2:61  error  'BarChart3' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/shared/Profile.tsx
+  2:39  error  'Briefcase' is defined but never used  @typescript-eslint/no-unused-vars
+  2:50  error  'Calendar' is defined but never used   @typescript-eslint/no-unused-vars
+  2:60  error  'Shield' is defined but never used     @typescript-eslint/no-unused-vars
+  2:80  error  'X' is defined but never used          @typescript-eslint/no-unused-vars
+  4:10  error  'Badge' is defined but never used      @typescript-eslint/no-unused-vars
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/shared/Settings.tsx
+   2:58  error  'CreditCard' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
+   2:70  error  'Key' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+  22:42  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-explicit-any
+  80:22  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/shared/Settings.tsx:80:22
+  78 |                   <div className="flex-between">
+  79 |                     <div><h3 style={{ fontWeight: 600, marginBottom: '4px' }}>Two-Factor Authentication</h3><p style={{ fontSize: '13px', color: 'var(--text-3)' }}>Add an extra layer of security to your account</p></div>
+> 80 |                     <Toggle checked={twoFA} onChange={setTwoFA} />
+     |                      ^^^^^^ This component is created during render
+  81 |                   </div>
+  82 |                 </div>
+  83 |               </div>
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/shared/Settings.tsx:22:18
+  20 |   const [chatNotif, setChatNotif] = useState(true);
+  21 |
+> 22 |   const Toggle = ({ checked, onChange }: any) => (
+     |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 23 |     <div onClick={() => onChange(!checked)} style={{ width: '44px', height: '24px', borderRadius: '12px', background: checked ? 'var(--green)' : 'var(--border-2)', cursor: 'pointer', position: 'relative', transition: 'background 0.2s' }}>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 24 |       <div style={{ width: '20px', height: '20px', borderRadius: '50%', background: 'white', position: 'absolute', top: '2px', left: checked ? '22px' : '2px', transition: 'left 0.2s' }} />
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 25 |     </div>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 26 |   );
+     | ^^^^ The component is created during render here
+  27 |
+  28 |   return (
+  29 |     <div className="page-container">  react-hooks/static-components
+
+/Users/Developer/DRF/CRM/crm-backend/crm-frontend/src/pages/shared/Wallet.tsx
+  2:86  error  'Clock' is defined but never used   @typescript-eslint/no-unused-vars
+  2:93  error  'Shield' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 55 problems (54 errors, 1 warning)
+
